@@ -29,7 +29,9 @@ It starts in Spanish. **To change the language:** START, then L. It is the first
 - Extra memory per game, from the menu.
 - Everything is kept on the SD card: it works without any adapter.
 
-![Idle mode](imagenes/reposo.png)
+| Options of each game | Settings | Idle mode |
+|---|---|---|
+| ![Options](imagenes/opciones.png) | ![Settings](imagenes/ajustes.png) | ![Idle mode](imagenes/reposo.png) |
 
 *Screenshots from an emulator, with the adapter connected. Without it the top says it is disconnected: that is normal.*
 

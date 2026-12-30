@@ -27,7 +27,9 @@ Sin adaptador y sin soldar. Usa una **SD vacía**: la tuya de siempre no se toca
 - Memoria extra por juego, desde el menú.
 - Todo se guarda en la SD: funciona sin ningún adaptador.
 
-![Modo reposo](imagenes/reposo.png)
+| Opciones de cada juego | Ajustes | Modo reposo |
+|---|---|---|
+| ![Opciones](imagenes/opciones.png) | ![Ajustes](imagenes/ajustes.png) | ![Modo reposo](imagenes/reposo.png) |
 
 *Capturas de un emulador, con el adaptador conectado. Sin él, arriba pone «Desconectado»: es normal.*
 
