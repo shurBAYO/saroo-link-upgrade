@@ -42,6 +42,7 @@ It starts in Spanish. **To change the language:** START, then L. It is the first
 | Change the settings | On the first screen, **START** and then **L** |
 | Favourites, extra memory and cheats | In the game list, **X** |
 | Change the background | Put your `mainmenu_bg.gif` in the `SAROO` folder |
+| Make an animated background | With the [**background maker**](https://saturninos.free.je/laboratorio/creador_fondos_saroo.html) of Los SaturninoS, in your browser |
 | Change the music | Put your `bgsound_r.pcm` in the `SAROO` folder |
 
 ## Saves: what it is for

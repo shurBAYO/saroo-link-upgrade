@@ -40,6 +40,7 @@ Sin adaptador y sin soldar. Usa una **SD vacía**: la tuya de siempre no se toca
 | Cambiar los ajustes y el idioma | En la primera pantalla, **START** y luego **L** |
 | Favoritos, memoria extra y trucos | En la lista de juegos, **X** |
 | Cambiar el fondo | Meto mi `mainmenu_bg.gif` en la carpeta `SAROO` |
+| Hacer un fondo animado | Con el [**creador de fondos**](https://saturninos.free.je/laboratorio/creador_fondos_saroo.html) de Los SaturninoS, en el navegador |
 | Cambiar la música | Meto mi `bgsound_r.pcm` en la carpeta `SAROO` |
 
 ## Partidas: para qué sirve
