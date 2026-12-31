@@ -29,7 +29,7 @@ Solo cambia el menú: tus juegos, partidas, ajustes, fondo y música se quedan c
 - La música ya no se corta al mirar partidas, imágenes o la lista. Solo para un instante al guardar algo.
 - Va fluido con muchos juegos: antes, con más de cien, el menú se quedaba pillado.
 - En la lista, arriba el nombre corto y abajo el completo.
-
+- **Haz tu propio fondo animado** con el [creador de fondos](https://saturninos.free.je/laboratorio/creador_fondos_saroo.html) de Los SaturninoS, en el navegador.
 ## Qué trae nuevo
 
 - Fondo animado también en la lista de juegos, y un **modo reposo** que lo enseña a pantalla completa.
