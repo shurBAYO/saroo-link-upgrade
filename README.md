@@ -20,6 +20,18 @@ It starts in Spanish. **To change the language:** START, then L. It is the first
 
 **To remove it:** put your usual card back.
 
+## Already have it? Update it
+
+1. Download [**ACTUALIZACION.zip**](https://github.com/shurBAYO/saroo-link-upgrade/raw/main/ACTUALIZACION.zip) (the update) and unzip it.
+2. Copy its `SAROO` folder to your card and say **yes** to replace.
+
+Only the menu changes: your games, saves, settings, background and music stay as they are.
+
+**What is new, 31 December 2026**
+- The music no longer cuts out when you look at saves, pictures or the list. It only stops for a moment when something is saved.
+- Smooth with a lot of games: before, with more than a hundred, the menu got stuck.
+- In the list, the short name on top and the full one below.
+
 ## What is new
 
 - Animated background in the game list too, and an **idle mode** that shows it full screen.
@@ -42,7 +54,6 @@ It starts in Spanish. **To change the language:** START, then L. It is the first
 | Change the settings | On the first screen, **START** and then **L** |
 | Favourites, extra memory and cheats | In the game list, **X** |
 | Change the background | Put your `mainmenu_bg.gif` in the `SAROO` folder |
-| Make an animated background | With the [**background maker**](https://saturninos.free.je/laboratorio/creador_fondos_saroo.html) of Los SaturninoS, in your browser |
 | Change the music | Put your `bgsound_r.pcm` in the `SAROO` folder |
 
 ## Saves: what it is for

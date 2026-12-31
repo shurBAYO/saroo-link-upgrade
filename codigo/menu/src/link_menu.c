@@ -174,11 +174,14 @@ static void toca(int seguir)  // from where it was, or from the start
 // a write that fails is tried again: the SAROO gives up when the card is busy a tenth of a second.
 // The picture is stopped too: with it going, the console could not write the covers' list (30/12/2026); before, a cover on
 // the TV stopped it, and it could.
+static int sd_st;  // 0 the music's, 1 ours, 2 ours as soon as something is written
+static void sd_mia(int mia);
 static int gif_para(void), en_lista = -1;  // the game pointed at, -1 out of the list
 static void gif_sigue(void);
 int sd_escribe(char *name, int offset, int size, void *buf)
 {
-	int n = 0;
+	int n = 0, era = sd_st;
+	if (era != 1) sd_st = 0, sd_mia(1);  // the music waits for every writing
 	int gif = gif_para();
 	if (recien) recien = 0, refrescos(8);
 	for (int i = 0; i < 4; i++) {
@@ -188,6 +191,7 @@ int sd_escribe(char *name, int offset, int size, void *buf)
 		refrescos(10);
 	}
 	if (gif) gif_sigue();
+	if (!era) sd_mia(0);
 	return n;
 }
 
@@ -196,8 +200,9 @@ int sd_escribe(char *name, int offset, int size, void *buf)
 static int con_video(void);
 // Silent while it does: on the console, the cut was heard as noise (30/12/2026). Only in here, so that no game starts mute.
 #define VOLUMEN (*(volatile u16 *)0x25B00400)
-static int sd_st;  // 0 the music's, 1 ours, 2 ours as soon as something is read or written (sd_ya, main.c)
-static void sd_mia(int mia)  // 1 now, 2 if it comes to that, 0 no more
+// Reading, it goes on, as in the SAROO's own menu, which reads its covers with the music playing; only a writing stops it, and
+// what is read to be written back (sd_mia(1)).
+static void sd_mia(int mia)  // 1 now, 2 if something is written, 0 no more
 {
 	if (mia == 2) { if (!sd_st) sd_st = 2; return; }
 	if (mia) VOLUMEN = 0x0200;
@@ -228,7 +233,7 @@ static void lee_ajustes(void)
 
 static void pon_textos(void)
 {
-	sd_mia(1);
+	sd_mia(2);
 	textos_sd = lang_id == 1 || lang_id == 2 ? 0 : sd_textos(lang_id);
 	sd_mia(0);
 	ui_tr_table = textos_sd ? textos_sd : mb->tr;
@@ -279,6 +284,7 @@ static void link_init(void)
 		if (saved_theme != theme) set_theme(saved_theme);
 	}
 	pon_textos();
+	if (sonando) toca(1);  // stopped at the beginning of this, for the settings
 	last_tr = textos_sd ? (u32)lang_id : *(volatile u32 *)(mb->tr + 4);  // these are the ones about to be drawn
 	inited = 1;
 }
@@ -465,7 +471,7 @@ static int suya;       // is the card ours now (sd_mia): only while it is read, 
 static u32 t_lee;      // time spent reading, for the adapter's log
 static int lee_trozo(int donde, int n, u8 *a)
 {
-	if (!suya) sd_mia(1);
+	if (!suya) sd_mia(2);
 	u32 t = get_timer();
 	n = read_file(leyendo, donde, n, (void *)((u32)a | 0x20000000));
 	t_lee += get_timer() - t;
@@ -504,7 +510,7 @@ static int propia(const char *juego, int k, int *w, int *h, int avisa)
 		*(volatile u32 *)&mb->pad0[0] = 0xD0000 | -e << 8 | i << 7 | k;  // to the adapter's log
 	}
 	t = get_timer() - t;
-	if (!suya) sd_mia(1), suya = 1;
+	if (!suya) sd_mia(2), suya = 1;
 	for (u32 *q = (u32 *)RAPIDA; q < (u32 *)RAPIDA_PILA; q++) *q = 0;  // as it was, for whatever game comes next
 	if (!e) {
 		u32 a = t_lee / MS2TICK(100), b = (t - t_lee) / MS2TICK(100);
@@ -712,7 +718,7 @@ static int tick(void)
 	u32 b = RD(beat);
 	if (b != last_beat) last_beat = b, quiet = 0;
 	else if (quiet < 1000) quiet++;
-	alive = quiet < 600;  // the Link looks every quarter second, and beats while it works on a request: 10 s, gone
+	alive = quiet < 1500;  // SATURNET: 25 s (it was 10): busy with the card is not gone. The Link looks every quarter second, and beats while it works on a request: 10 s, gone
 	// The language of the texts: the SAROO's, once the Link has sent that language's (it is told which here). Until
 	// then the one before stays on the screen, so a change in Settings is one redraw, not English in between.
 	WR(lang, lang_id);
@@ -886,6 +892,17 @@ static void fill_menu(MENU_DESC *m)
 			while (*p == ' ' || (*p >= '0' && *p <= '9')) p++;
 			if (p[0] == ':' && p[1] == ' ') item = p + 2;
 		}
+		if (games) {  // SATURNET: the short name in the list, and the whole of the folder's under it
+			static char corto[UI_ROWS][48];
+			char carpeta[64];
+			folder_of(page * PAGE_ITEMS + first + i, carpeta, sizeof carpeta);
+			const char *que = nombre_ya(carpeta);
+			if (!que) que = carpeta;
+			int k = 0;
+			while (que[k] && k < 47 && !(k && que[k] == ' ' && que[k + 1] == '(')) corto[i][k] = que[k] == '_' ? ' ' : que[k], k++;
+			corto[i][k] = 0;
+			item = corto[i];
+		}
 		st.items[i] = item;
 		st.marks[i] = games ? mark(page * PAGE_ITEMS + first + i, 0) : 0;
 		st.stars[i] = games && fav(page * PAGE_ITEMS + first + i);
@@ -898,12 +915,10 @@ static void fill_menu(MENU_DESC *m)
 		copy(antes, cual, sizeof antes);
 		folder_of(page * PAGE_ITEMS + m->current, cual, sizeof cual);
 		if (strcmp(antes, cual)) ui_banda = espera = 0;
-		sd_mia(2);
-		const char *que = nombre_de(cual), *nota = nota_de(cual);
-		sd_mia(0);
+		const char *nota = nota_de(cual);
 		if (!nota[0] && estado_de(cual) == 2) nota = T("patched", "modificado");
-		int k = 0;  // its real name first, without the region, and then which copy
-		while (que[k] && k < 90 && !(k && que[k] == ' ' && que[k + 1] == '(')) linea[k] = que[k], k++;
+		folder_of(page * PAGE_ITEMS + m->current, linea, 120);
+		int k = len(linea);
 		if (nota[0]) copy(linea + k, " - ", 4), copy(linea + k + 3, nota, sizeof linea - k - 3);
 		else linea[k] = 0;
 		st.serial = linea;
@@ -1141,6 +1156,7 @@ static void reposo(MENU_DESC *m)
 
 // SATURNET: once each time the console is turned on, with nothing pressed: is there a new picture in any game's folder? All of
 // them are made small now, one after another. A button stops it, and it goes on from there when nothing is pressed again.
+#define MUCHOS 60
 static void nuevas(void)  // first the main one of every game; then, of the games that have one of their own, all the others
 {
 	static char dice[48];
@@ -1148,7 +1164,7 @@ static void nuevas(void)  // first the main one of every game; then, of the game
 	int total = LE32((u8 *)IMGINFO_ADDR), w, h;
 	char juego[64], ruta[204];
 	unsigned suma;
-	if (total > 4096) total = 4096;
+	if (total > MUCHOS) return;  // nine names in each of 181 folders took minutes, with the menu stuck: each as it is pointed at
 	if (nuevas_van >= total * 2) return;
 	u32 desde = get_timer();
 	sd_mia(2);
@@ -1328,7 +1344,7 @@ LEJOS static void fill_partidas(void)
 		static char de[17], es[72];
 		if (strcmp(de, partidas[par_cur].juego)) {
 			copy(de, partidas[par_cur].juego, sizeof de);
-			sd_mia(1);
+			sd_mia(2);
 			if (!nombre_por_id(de, es)) copy(es, de, sizeof es);
 			sd_mia(0);
 		}
@@ -1497,7 +1513,7 @@ static void link_screens(void)
 			ui_draw_footer(&st);
 			draw = 0;
 			if (tab == TAB_SAVES && par_n < 0) {
-				sd_mia(1);
+				sd_mia(2);
 				par_n = par_lista();
 				sd_mia(0);
 				if (par_n < 0) par_n = 0, st.status = (char *)T("Could not read the saves.", "Não deu pra ler os saves.");
@@ -1587,7 +1603,7 @@ LEJOS static void bups_screen(const char *id)
 	static char linea[64], copia[48];
 	char (*nombre)[48] = (void *)0x22C40000, (*dia)[12] = (void *)0x22C42000;  // free cartridge memory, past meter.c's
 	int draw = 2, seguro = 0, n;
-	sd_mia(1);
+	sd_mia(2);
 	n = bups_de(id);
 	sd_mia(0);
 	for (int i = 0; i < n; i++) {
@@ -1669,7 +1685,7 @@ LEJOS static void caras_screen(int index, const char *juego)
 	unsigned suma, donde;
 	int w, h;
 	st.cover_n = 0;
-	sd_mia(1);
+	sd_mia(2);
 	for (int k = 0; propia_nombre(k) && n < CARAS_VEN; k++) if (propia_hay(juego, k, ruta, &suma)) {
 		que[n++] = k;
 		if (mia == k + 1 || (!mia && !st.cover_n && k < 3)) st.cover_n = n;
@@ -1692,7 +1708,7 @@ LEJOS static void caras_screen(int index, const char *juego)
 	VDP1_REG_TVMR = 0, VDP1_REG_FBCR = 0, VDP1_REG_EWDR = 0, VDP1_REG_EWLR = 0, VDP1_REG_EWRR = UI_W / 8 << 9 | (UI_H - 1);
 	VDP1_REG_PTMR = 2;
 	st.cur = st.cover_n > 0 && st.cover_n <= n ? st.cover_n - 1 : 0, st.top = 0, st.status = 0, st.ncaras = n, st.cheats_state = UI_CARAS, st.cara_line = linea;
-	sd_mia(1);
+	sd_mia(2);
 	for (;;) {
 		if (draw) {
 			if (van < n) snprintf(linea, sizeof linea, "%s %d/%d", T("Getting them ready...", "Preparando..."), van + 1, n);

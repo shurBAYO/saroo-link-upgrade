@@ -69,8 +69,8 @@ if b'link_select' not in b:
 b=open(S+'main.h','rb').read()
 if b'link_select' not in b: open(S+'main.h','wb').write(b.replace(b'void refrescos(int n);',b'void refrescos(int n);\nint link_select(int arg);'))
 
-# The music waits for the card only when it is really read or written (src/link_menu.c, sd_ya)
+# The music waits for the card only when it is written (src/link_menu.c, sd_ya); read, it goes on, as in the SAROO's own menu
 b=open(S+'main.c','rb').read()
 if b'sd_ya' not in b:
-    b,n=re.subn(rb'((?:int read_file \(char \*name, int offset, int size, void \*buf\)|int write_file\(char \*name, int offset, int size, void \*buf\))\r?\n\{\r?\n)',rb'\1\tvoid sd_ya(void);\n\tsd_ya();\n',b); assert n==2,n
+    b,n=re.subn(rb'(int write_file\(char \*name, int offset, int size, void \*buf\)\r?\n\{\r?\n)',rb'\1\tvoid sd_ya(void);\n\tsd_ya();\n',b); assert n==1,n
     open(S+'main.c','wb').write(b)

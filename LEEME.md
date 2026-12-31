@@ -18,6 +18,18 @@ Sin adaptador y sin soldar. Usa una **SD vacía**: la tuya de siempre no se toca
 
 **Para quitarlo:** vuelve a poner tu tarjeta de siempre.
 
+## ¿Ya lo tenías? Actualízalo
+
+1. Descarga [**ACTUALIZACION.zip**](https://github.com/shurBAYO/saroo-link-upgrade/raw/main/ACTUALIZACION.zip) y descomprímelo.
+2. Copia su carpeta `SAROO` a tu tarjeta y di que **sí** a reemplazar.
+
+Solo cambia el menú: tus juegos, partidas, ajustes, fondo y música se quedan como están.
+
+**Novedades del 31/12/2026**
+- La música ya no se corta al mirar partidas, imágenes o la lista. Solo para un instante al guardar algo.
+- Va fluido con muchos juegos: antes, con más de cien, el menú se quedaba pillado.
+- En la lista, arriba el nombre corto y abajo el completo.
+
 ## Qué trae nuevo
 
 - Fondo animado también en la lista de juegos, y un **modo reposo** que lo enseña a pantalla completa.
@@ -40,7 +52,6 @@ Sin adaptador y sin soldar. Usa una **SD vacía**: la tuya de siempre no se toca
 | Cambiar los ajustes y el idioma | En la primera pantalla, **START** y luego **L** |
 | Favoritos, memoria extra y trucos | En la lista de juegos, **X** |
 | Cambiar el fondo | Meto mi `mainmenu_bg.gif` en la carpeta `SAROO` |
-| Hacer un fondo animado | Con el [**creador de fondos**](https://saturninos.free.je/laboratorio/creador_fondos_saroo.html) de Los SaturninoS, en el navegador |
 | Cambiar la música | Meto mi `bgsound_r.pcm` en la carpeta `SAROO` |
 
 ## Partidas: para qué sirve

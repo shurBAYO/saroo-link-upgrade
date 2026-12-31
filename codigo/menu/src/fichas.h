@@ -16,6 +16,7 @@ int trucos_busca(const char *juego);              // the lists that look like th
 const char *trucos_lista(int i);
 int trucos_coge(const char *juego, int i);        // that list for this game, everything off: 0, or not written
 int trucos_prepara(const char *juego, volatile unsigned *donde);  // the codes that are on, for the agent: how many
+const char *nombre_ya(const char *juego);         // the same if it is known already, or 0: never from the card
 const char *nombre_de(const char *juego);         // what the disc is, by its number; not known: the folder's own name
 int nombre_por_id(const char *id, char *es);       // the same from the number alone, 68 letters: 0, it is not known
 const char *nota_de(const char *juego);           // fichas.ps1's line on this copy ("" none), without touching the card

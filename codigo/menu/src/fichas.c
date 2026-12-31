@@ -344,6 +344,8 @@ int serie_de(const char *juego, char *id)
 	if (VISTA[0] == 0x56495341) {  // the last game started: onto the card, if it is not there
 		u8 *v = (u8 *)(VISTA + 1);
 		v[63] = 0;
+		void sd_ya(void);
+		sd_ya();  // read to be written back: with the music stopped
 		n = read_file(SERIES, 0, 0x4000, CUE);
 		n = n < 0 ? 0 : n / 80;
 		int i = 0;
@@ -452,6 +454,7 @@ const char *nombre_de(const char *juego)
 	}
 	return es;
 }
+const char *nombre_ya(const char *juego) { struct disco *q = disco(juego); return q && q->nombre[0] ? nombre_de(juego) : 0; }  // without the card
 const char *nota_de(const char *juego) { struct disco *q = disco(juego); return q ? q->nota : ""; }
 int estado_de(const char *juego) { struct disco *q = disco(juego); return q ? q->estado : 0; }
 
