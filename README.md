@@ -31,7 +31,7 @@ Only the menu changes: your games, saves, settings, background and music stay as
 - The music no longer cuts out when you look at saves, pictures or the list. It only stops for a moment when something is saved.
 - Smooth with a lot of games: before, with more than a hundred, the menu got stuck.
 - In the list, the short name on top and the full one below.
-
+- **Make your own animated background** with the [background maker](https://saturninos.free.je/laboratorio/creador_fondos_saroo.html) of Los SaturninoS, in your browser.
 ## What is new
 
 - Animated background in the game list too, and an **idle mode** that shows it full screen.
